@@ -1,5 +1,6 @@
 package org.yearup.controllers;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.yearup.models.Category;
@@ -18,20 +19,24 @@ public class CategoriesController
     private ProductService productService;
 
 
-    // create an Autowired constructor to inject the categoryService and productService
-
-    // add the appropriate annotation for a get action
-    public List<Category> getAll()
+    @Autowired
+    public CategoriesController(CategoryService categoryService,
+                                ProductService productService)
     {
-        // find and return all categories
-        return null;
+        this.categoryService = categoryService;
+        this.productService = productService;
     }
 
-    // add the appropriate annotation for a get action
+    @GetMapping
+    public List<Category> getAll()
+    {
+        return categoryService.getAllCategories();
+    }
+
+    @GetMapping("/{id}")
     public Category getById(@PathVariable int id)
     {
-        // get the category by id
-        return null;
+        return categoryService.getById(id);
     }
 
     // the url to return all products in category 1 would look like this

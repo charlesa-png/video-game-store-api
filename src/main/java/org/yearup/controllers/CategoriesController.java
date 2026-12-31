@@ -1,9 +1,11 @@
 package org.yearup.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Category;
 import org.yearup.models.Product;
 import org.yearup.service.CategoryService;
@@ -19,7 +21,6 @@ public class CategoriesController
     private CategoryService categoryService;
     private ProductService productService;
 
-
     @Autowired
     public CategoriesController(CategoryService categoryService,
                                 ProductService productService)
@@ -29,20 +30,26 @@ public class CategoriesController
     }
 
     @GetMapping
+    @PreAuthorize("permitAll()")
     public List<Category> getAll()
     {
         return categoryService.getAllCategories();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("permitAll()")
     public Category getById(@PathVariable int id)
     {
-        return categoryService.getById(id);
+        Category category = categoryService.getById(id);
+
+        if (category == null)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+
+        return category;
     }
 
-    // the url to return all products in category 1 would look like this
-    // http://localhost:8080/categories/1/products
-    @GetMapping("{categoryId}/products")
+    @GetMapping("/{categoryId}/products")
+    @PreAuthorize("permitAll()")
     public List<Product> getProductsById(@PathVariable int categoryId)
     {
         return productService.listByCategoryId(categoryId);
@@ -60,15 +67,20 @@ public class CategoriesController
     @PreAuthorize("hasRole('ADMIN')")
     public Category updateCategory(@PathVariable int id, @RequestBody Category category)
     {
-        Category updatedCategory = categoryService.update(id,category);
+        if (categoryService.getById(id) == null)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+
+        Category updatedCategory = categoryService.update(id, category);
         return updatedCategory;
     }
-
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
     {
+        if (categoryService.getById(id) == null)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+
         categoryService.delete(id);
         return ResponseEntity.status(204).build();
     }

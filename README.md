@@ -34,7 +34,9 @@ Categories
 Bug fixes and testing
 - Removed the featured-only filter from product searches.
 - Added the missing stock setter to the product update method.
-- Wrote JUnit and Mockito tests for product search and stock updates. Test execution is still pending.
+- Wrote JUnit and Mockito tests for product search and stock updates. 
+- Tested API endpoints and role-based authorization using Insomnia.
+- Verified that the website successfully retrieves and displays products from the database.
 
 ## User Stories
 
@@ -49,15 +51,31 @@ Bug fixes and testing
 
 - Java 17 (Amazon Corretto), the version used in class.
 - IntelliJ IDEA Community Edition: <https://www.jetbrains.com/idea/download/>
+- MySQL
+- Insomnia
 
-### Running the application
+### Running the application using PowerShell
 
-1. Clone this repository, or download it as a zip and unzip it.
-2. In IntelliJ: File > Open, pick the project folder (the one that holds `pom.xml`), press Open.
-3. Wait for IntelliJ to finish indexing (progress bar at the bottom).
-4. Open `src/main/java/org/yearup/ECommerceApplication.java`. 
-5. Right-click inside the file and choose Run 'ECommerceApplication'.
-6. Use Insomnia to send API requests to http://localhost:8080.
+From the backend project directory, run:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+### Running the website
+
+1. Open the capstone-client-videogamestore folder in a separate IntelliJ window.
+2. Open index.html.
+3. Click the browser icon in the editor to launch the website.
+4. Keep the Spring Boot backend running on port 8080 while using the website.
+
+### Running unit tests
+
+From the backend project directory, run:
+
+```powershell
+.\mvnw.cmd "-Dtest=ProductServiceTest" test
+```
 
 ### Data and configuration
 
@@ -78,22 +96,19 @@ Bug fixes and testing
 
 ## Demo
 
-<!-- Pictures of the app running: the console for a console app, Insomnia or Swagger for an API.
-     Screenshots are enough; a GIF is a bonus.
-     1. Create a folder named `images` at the project root, next to `pom.xml`.
-     2. Take screenshots of the app in the IntelliJ console (the menu, one feature, one error message):
-          Windows: Win + Shift + S, drag a rectangle, then paste into Paint and save as PNG, or open the
-                   notification and save. Save into the `images` folder.
-          Mac:     Shift + Cmd + 4, drag a rectangle. The file lands on the Desktop; move it into `images`.
-     3. Name the files by what they show: `images/menu.png`, `images/search.png`.
-     4. Reference each one below with a relative path. No spaces in file names.
-     5. Commit the images with the rest of your work (Git > Commit shows them as unversioned files: tick them).
-     Optional GIF: LICEcap (free, Windows and Mac, <https://www.cockos.com/licecap/>) records a region of the
-     screen straight to a .gif. Keep it under 10 seconds and under 10 MB, save it into `images`. -->
+### Video Game Store
+![Homepage](images/homepage.png)
 
-![Main menu](images/menu.png)
+### Category Management
+![Get categories](images/categories.png)
+![Create category](images/create-category.png)
+![Update category](images/update-category.png)
 
-![One feature in action](images/feature.png)
+### Product Stock Update
+![Stock update](images/stock-update.png)
+
+### Unit Testing
+![Passing unit tests](images/unit-tests.png)
 
 ## A piece of code I am proud of
 
@@ -115,7 +130,6 @@ existing category, copies the new information onto it, and saves it while keepin
 
 ## Future Work
 
-- Complete application startup and verify the endpoints, permissions, and unit tests.
 - Implement shopping cart functionality.
 - Allow users to view and update their profiles.
 - Implement checkout and order processing.
